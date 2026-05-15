@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_appName__",
+  "version": "1.0",
+  "description": "__MSG_appDesc__",
+  "default_locale": "en",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "image/icon16.png",
+      "48": "image/icon48.png",
+      "128": "image/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "image/icon16.png",
+    "48": "image/icon48.png",
+    "128": "image/icon128.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ]
+}

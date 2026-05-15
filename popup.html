@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+    <title>TabNest</title>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🪺 TabNest</h1>
+      <div class="btn-group">
+        <button id="clearAllBtn" data-i18n="btnClear"></button>
+        <button id="restoreAllBtn" data-i18n="btnRestoreAll"></button>
+        <button id="saveBtn" data-i18n="btnSave"></button>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" />
+    </div>
+
+    <div class="tab-list" id="tabList">
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

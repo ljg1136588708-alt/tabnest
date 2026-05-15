@@ -1,0 +1,9 @@
+{
+  "appName":           { "message": "TabNest" },
+  "appDesc":           { "message": "一键收纳标签页，随时还原" },
+  "btnClear":          { "message": "清空" },
+  "btnRestoreAll":     { "message": "全部还原" },
+  "btnSave":           { "message": "收纳标签" },
+  "searchPlaceholder": { "message": "搜索已保存的标签..." },
+  "emptyState":        { "message": "暂无保存的标签" }
+}

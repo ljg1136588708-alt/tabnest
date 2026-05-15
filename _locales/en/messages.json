@@ -1,0 +1,9 @@
+{
+  "appName":           { "message": "TabNest" },
+  "appDesc":           { "message": "Save all tabs with one click, restore anytime" },
+  "btnClear":          { "message": "Clear" },
+  "btnRestoreAll":     { "message": "Restore All" },
+  "btnSave":           { "message": "Save Tabs" },
+  "searchPlaceholder": { "message": "Search saved tabs..." },
+  "emptyState":        { "message": "No saved tabs" }
+}

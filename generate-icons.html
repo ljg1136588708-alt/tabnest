@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8"><title>生成 TabNest 图标</title></head>
+<body style="font-family:sans-serif;padding:20px;background:#f3f4f6">
+<p>预览：</p>
+<canvas id="c128" style="border-radius:20px;margin:8px;box-shadow:0 2px 8px #0002"></canvas>
+<canvas id="c48"  style="border-radius:8px; margin:8px;box-shadow:0 2px 8px #0002"></canvas>
+<canvas id="c16"  style="border-radius:3px; margin:8px;box-shadow:0 2px 8px #0002"></canvas>
+<br>
+<button onclick="downloadAll()" style="margin-top:12px;padding:8px 20px;background:#4f46e5;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px">下载全部图标</button>
+
+<script>
+function drawIcon(size) {
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const s = size;
+
+  // 背景
+  const r = s * 0.22;
+  ctx.beginPath();
+  ctx.moveTo(r, 0); ctx.lineTo(s-r, 0);
+  ctx.quadraticCurveTo(s, 0, s, r);
+  ctx.lineTo(s, s-r);
+  ctx.quadraticCurveTo(s, s, s-r, s);
+  ctx.lineTo(r, s);
+  ctx.quadraticCurveTo(0, s, 0, s-r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.closePath();
+  const g = ctx.createLinearGradient(0, 0, s, s);
+  g.addColorStop(0, "#818cf8");
+  g.addColorStop(1, "#4338ca");
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.strokeStyle = "rgba(255,255,255,0.92)";
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  // 托盘底部（U形）
+  const tx = s * 0.15;
+  const ty = s * 0.55;
+  const tw = s * 0.70;
+  const th = s * 0.26;
+  const tr = s * 0.08;
+  ctx.lineWidth = s * 0.075;
+  ctx.beginPath();
+  ctx.moveTo(tx, ty);
+  ctx.lineTo(tx, ty + th - tr);
+  ctx.quadraticCurveTo(tx, ty+th, tx+tr, ty+th);
+  ctx.lineTo(tx+tw-tr, ty+th);
+  ctx.quadraticCurveTo(tx+tw, ty+th, tx+tw, ty+th-tr);
+  ctx.lineTo(tx+tw, ty);
+  ctx.stroke();
+
+  // 标签页（顶部小耳朵 + 矩形卡片）
+  const cx = s * 0.5;
+  const cardW = s * 0.38;
+  const cardH = s * 0.22;
+  const cardY = s * 0.22;
+  const cardX = cx - cardW / 2;
+  const earW = s * 0.18;
+  const earH = s * 0.08;
+  const cr2 = s * 0.05;
+
+  ctx.lineWidth = 0;
+  // 耳朵
+  ctx.beginPath();
+  ctx.moveTo(cardX + cr2, cardY - earH);
+  ctx.lineTo(cardX + earW, cardY - earH);
+  ctx.lineTo(cardX + earW, cardY);
+  ctx.lineTo(cardX, cardY);
+  ctx.lineTo(cardX, cardY - earH + cr2);
+  ctx.quadraticCurveTo(cardX, cardY - earH, cardX + cr2, cardY - earH);
+  ctx.closePath();
+  ctx.fill();
+
+  // 卡片主体
+  ctx.beginPath();
+  ctx.moveTo(cardX + cr2, cardY);
+  ctx.lineTo(cardX + cardW - cr2, cardY);
+  ctx.quadraticCurveTo(cardX + cardW, cardY, cardX + cardW, cardY + cr2);
+  ctx.lineTo(cardX + cardW, cardY + cardH - cr2);
+  ctx.quadraticCurveTo(cardX + cardW, cardY + cardH, cardX + cardW - cr2, cardY + cardH);
+  ctx.lineTo(cardX + cr2, cardY + cardH);
+  ctx.quadraticCurveTo(cardX, cardY + cardH, cardX, cardY + cardH - cr2);
+  ctx.lineTo(cardX, cardY + cr2);
+  ctx.quadraticCurveTo(cardX, cardY, cardX + cr2, cardY);
+  ctx.closePath();
+  ctx.fill();
+
+  // 向下箭头（卡片到托盘）
+  ctx.lineWidth = s * 0.07;
+  const arrowX = cx;
+  const arrowTop = cardY + cardH + s * 0.03;
+  const arrowBot = ty - s * 0.04;
+  const arrowSpread = s * 0.1;
+  ctx.beginPath();
+  ctx.moveTo(arrowX, arrowTop);
+  ctx.lineTo(arrowX, arrowBot);
+  ctx.moveTo(arrowX - arrowSpread, arrowBot - arrowSpread * 0.8);
+  ctx.lineTo(arrowX, arrowBot);
+  ctx.lineTo(arrowX + arrowSpread, arrowBot - arrowSpread * 0.8);
+  ctx.stroke();
+
+  return canvas;
+}
+
+function copyTo(src, id) {
+  const dst = document.getElementById(id);
+  dst.width = src.width;
+  dst.height = src.height;
+  dst.getContext("2d").drawImage(src, 0, 0);
+}
+
+copyTo(drawIcon(128), "c128");
+copyTo(drawIcon(48),  "c48");
+copyTo(drawIcon(16),  "c16");
+
+function downloadAll() {
+  [16, 32, 48, 128].forEach((size, i) => {
+    setTimeout(() => {
+      const a = document.createElement("a");
+      a.download = `icon${size}.png`;
+      a.href = drawIcon(size).toDataURL("image/png");
+      a.click();
+    }, i * 400);
+  });
+}
+</script>
+</body>
+</html>
